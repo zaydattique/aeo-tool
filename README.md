@@ -1,5 +1,50 @@
 # Threezero AEO
 
+An AI search visibility platform designed to help agencies understand how brands appear in AI-generated answers, evaluate citations and competitor visibility, and translate evidence into actionable search improvements.
+
+**Development status:** Pre-launch. The security and identity foundations are documented as merged; the analytics foundation and AI visibility evidence checkpoints have documented verification results. The project has not reached public production release.
+
+## Product capabilities
+
+| Area | Purpose |
+| --- | --- |
+| Brand intelligence | Organise brand profiles, evidence and historical observations |
+| AI visibility | Measure answer inclusion, citation evidence and competitor presence |
+| Analytics | Compare visibility metrics over time using documented methodologies |
+| Workflows | Planned prioritisation, implementation, rechecking and reporting |
+| Security | Tenant isolation, identity and role-based access controls |
+
+The roadmap distinguishes verified engineering milestones from planned features. Visibility metrics do not guarantee AI citations or search rankings.
+
+## Architecture
+
+The platform uses Next.js, PostgreSQL and Prisma. Its architecture also plans durable job processing, crawl workers, Redis and AI provider adapters.
+
+## Development
+
+```bash
+git clone https://github.com/zaydattique/aeo-tool.git
+cd aeo-tool
+cp .env.example .env.local
+npm install
+npx prisma generate
+npx prisma db push
+npm run db:seed
+npm run dev
+```
+
+Use an isolated local development database and keep credentials outside version control.
+
+## Engineering documentation
+
+- [Project plan and release gates](PROJECT_PLAN.md)
+- [Search visibility foundation](docs/SEARCH_FOUNDATION.md)
+- [Queue and job architecture](docs/QUEUE_AND_JOBS.md)
+- [Dashboard and UX requirements](docs/UI_REFERENCE.md)
+
+<details>
+<summary>Detailed roadmap, engineering checkpoints and development workflow</summary>
+
 **Threezero AEO** is an agency-focused **AI Search Visibility Platform** for measuring how brands appear in AI answers, understanding citations and competitors, finding technical and content gaps, turning findings into assigned work, rechecking the result, and proving impact.
 
 Parent brand: **threezero.agency**  
@@ -225,3 +270,8 @@ Phase 4 AI visibility evidence is implemented on `phase4-ai-visibility-intellige
 - PR CI passed Prisma generate, Prisma validate, clean PostgreSQL migration deployment, TypeScript, all tests, and production build.
 
 **Status: PR VERIFIED, awaiting explicit merge approval.** The product remains pre-launch.
+</details>
+
+## License
+
+Proprietary Threezero Agency software. Public visibility does not grant a licence to redistribute or reuse the code.
